@@ -331,6 +331,10 @@ static hash_exit_code_t gguf_hash(const hash_params & hash_params) {
     }
 
     struct gguf_context * ctx = gguf_init_from_file(fname.c_str(), params);
+    if (!ctx) {
+        fprintf(stderr, "%s: failed to load input GGUF from %s\n", __func__, fname.c_str());
+        return HASH_EXIT_FAILURE;
+    }
     const int n_tensors = gguf_get_n_tensors(ctx);
     bool tensor_layer_in_manifest = false;
     bool model_in_manifest = false;
