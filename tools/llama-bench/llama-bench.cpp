@@ -1015,12 +1015,18 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
                     break;
                 }
                 invalid_param = !output_format_from_str(argv[i], params.output_format);
+                if (invalid_param) {
+                    break;
+                }
             } else if (arg == "-oe" || arg == "--output-err") {
                 if (++i >= argc) {
                     invalid_param = true;
                     break;
                 }
                 invalid_param = !output_format_from_str(argv[i], params.output_format_stderr);
+                if (invalid_param) {
+                    break;
+                }
             } else if (arg == "-v" || arg == "--verbose") {
                 params.verbose = true;
             } else if (arg == "--progress") {
